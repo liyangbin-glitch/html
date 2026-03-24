@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <title>ご購入完了のお知らせ</title>
+    <meta charset='utf-8' />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+</head>
+
+<body style="margin: 0; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-family: Helvetica; margin: 0; padding: 0; background: #F1F5FF;">
+    <tr>
+        <td>
+            <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="border-collapse: collapse; background-color: #fff; padding: 0 40px;">
+                <!-- ヘッダー -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                                <td style="padding-top: 40px;">
+                                    <a href="https://lynxpdf.com">
+                                        <img src="https://pdfreaderpro-us.oss-us-east-1.aliyuncs.com/email/logo.png" alt="PDF Technologies" width="180">
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- タイトル -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                                <td style="padding-top: 46px;">
+                                    <div style="font-size: 20px; line-height: 28px; color: #121E3F; font-family:Rubik;">
+                                        ${name}様
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 28px;">
+                                    <div style="font-size: 20px; line-height: 28px; color: #121E3F; font-family:Rubik;">
+                                        LynxPDFをご利用いただき誠にありがとうございます。無料トライアル版から正式版へのアップグレードが完了し、すべての機能がご利用可能になりました。
+                                        <br/>
+                                        この度はご購入いただきまして誠にありがとうございます。これからLynxPDFのすべての機能をお楽しみください。
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 40px; color: #121e3f; font-size: 16px; font-family: Rubik; line-height: 24px; vertical-align:middle">
+                                    引き続きよろしくお願いいたします。
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color: #121e3f; font-size: 16px; font-family: Rubik; line-height: 24px">
+                                    <span style="padding-bottom: 20px; width: 100%; display: block">LynxPDFチーム 💙</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding-top: 28px"></td>
+                </tr>
+                <!-- メインコンテンツ -->
+                <tr>
+                    <td style="padding: 0 20px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; background: #FAFAFA;padding: 20px;">
+                            <tr>
+                                <td style="padding: 30px 20px 10px;">
+                                    <div style="font-weight: bold;font-size: 20px; line-height: 24px; color: #121E3F;">注文情報</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="margin: 0 20px; height: 1px; background: #DCDFE9;"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 16px; padding-left: 20px; font-weight: bold; font-size: 16px; line-height: 18.4px; color: #747D98;">お名前:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${name}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">組織名:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${company}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">注文番号:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${order_number}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #121E3F;">価格:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; padding-bottom: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${price}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- リスト -->
+                <tr>
+                    <td style="padding: 20px;"></td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 0 20px;">
+                        <table cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td style="padding:20px; background: #FAFAFA;">
+                                    <table cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding-top: 10px; padding-bottom: 10px;">
+                                                <div style="font-weight: bold;font-size: 20px; line-height: 24px; color: #121E3F;">ログイン情報</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div style="height: 1px; background: #DCDFE9;"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-size: 16px; line-height: 18.4px; color: #121E3F; padding-top: 20px;">ドキュメントの編集やチームメンバーのライセンス管理を行うには、以下のリンクから管理コンソールにアクセスしてください。</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">ログインリンク:</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 8px; padding-bottom: 20px; font-size: 16px; line-height: 19px;"><a href="${url}/login" style="color: #3B99FC;">こちらをクリック</a></td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="font-family:Rubik;padding:40px 40px 16px;font-weight:bold;font-size:20px;line-height:20px;color:#121e3f">
+                        お困りの場合は
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-family:Rubik;padding:0 40px 40px;font-size:16px;line-height:20px;color:#121e3f"><a href="https://file.pdfreaderpro.com/download/Admin Console Guidelines.pdf" style="color:#3b99fc" target="_blank" data-saferedirecturl="https://file.pdfreaderpro.com/download/Admin Console Guidelines.pdf">こちら</a>からLynxPDF管理コンソールの詳細な利用ガイドをご覧いただけます。</td>
+                </tr>
+                ${footer}
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+
+</html>

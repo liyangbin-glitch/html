@@ -1,0 +1,14 @@
+{
+  "schoolName": "Tech Valley University",
+  "schoolNameEn": "Tech Valley University",
+  "studentName": "John Doe",
+  "studentId": "202509100001",
+  "idNumber": "9876543210",
+  "majorName": "Computer Science and Engineering",
+  "programLevel": "Undergraduate",
+  "programDuration": "4 years",
+  "registrationDate": "2024-09-01",
+  "campus": "Main Campus",
+  "faculty": "College of Engineering",
+  "tuitionDeadline": "2024-08-25"
+}

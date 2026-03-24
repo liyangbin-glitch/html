@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script crossorigin
+        src="https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js"
+        ></script>
+
+<style>
+    apple-pay-button {
+        --apple-pay-button-width: 150px;
+        --apple-pay-button-height: 30px;
+        --apple-pay-button-border-radius: 3px;
+        --apple-pay-button-padding: 0px 0px;
+        --apple-pay-button-box-sizing: border-box;
+    }
+</style>
+
+<h1>Apple Pay Welcome</h1>
+<h2>Apple Pay button is only show in safari!!! </h2>
+
+<apple-pay-button buttonstyle="black" type="plain" locale="en" onclick="onApplePayButtonClicked()">123</apple-pay-button>
+
+<script>
+    function onApplePayButtonClicked() {
+
+        if (!ApplePaySession) {
+            return;
+        }
+
+        // Define ApplePayPaymentRequest
+        const request = {
+            "countryCode": "US",
+            "currencyCode": "USD",
+            "merchantCapabilities": [
+                "supports3DS"
+            ],
+            "supportedNetworks": [
+                "visa",
+                "masterCard",
+                "amex",
+                "discover"
+            ],
+            "total": {
+                "label": "付给xxx 公司",
+                "type": "final",
+                "amount": "0.1"
+            }
+        };
+
+        // Create ApplePaySession
+        const session = new ApplePaySession(3, request);
+        const failObject = {
+            'status': ApplePaySession.STATUS_FAILURE
+        }
+        // 使用者按下按钮，至自己的后端验证商户
+        session.onvalidatemerchant = event => {
+            const validationURL = event.validationURL;
+
+            const failObject = {
+                'status': ApplePaySession.STATUS_FAILURE
+            }
+
+            getApplePaySession(validationURL).then(function (response) {
+                debugger
+
+                let result = JSON.parse(response)
+                session.completeMerchantValidation(result);
+            }).then(function (response) {
+                session.completeMerchantValidation(failObject)
+            }).catch(err => {
+                session.completeMerchantValidation(failObject)
+            })
+        };
+    // 商户验证成功，触发交易
+session.onpaymentauthorized = event => {
+
+            /*alert('onpaymentauthorized' + JSON.stringify(event.payment.token.paymentData))*/
+
+            var paymentDataString =
+                JSON.stringify(event.payment.token.paymentData);
+            var paymentDataBase64 = btoa(paymentDataString);
+
+            debugger
+            let data = {
+                amount: request.total.amount,
+                paymentTokenObject: paymentDataBase64
+            }
+
+            paymentProcess(data).then(function (response) {
+     
+                if (response === true) {
+                    /*alert('true')*/
+                    const result = {
+                        "status": ApplePaySession.STATUS_SUCCESS
+                    };
+                    session.completePayment(result);
+                } else {
+                    session.completePayment(failObject);
+                }
+                //let result = JSON.parse(response)
+                //session.completeMerchantValidation(result);
+            }).then(function (response) {
+                session.completeMerchantValidation(failObject)
+            }).catch(err => {
+                session.completeMerchantValidation(failObject)
+            })
+
+            // Define ApplePayPaymentAuthorizationResult
+
+        };    
+
+        session.oncancel = event => {
+            alert('oncancel')
+            session.abort(); // maybe not*/            
+        };
+
+        session.begin();
+    }
+
+    // 验证商户
+    function getApplePaySession(url) {
+
+        return new Promise(function (resolve, reject) {
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/applepay/ValidateMerchant');
+            xhr.onload = function () {
+                if (this.status >= 200 && this.status < 300) {
+                    resolve(JSON.parse(xhr.response));
+                } else {
+                    reject({
+                        status: this.status,
+                        statusText: xhr.statusText
+                    });
+                }
+            };
+
+            xhr.onerror = function () {
+                reject({
+                    status: this.status,
+                    statusText: xhr.statusText
+                });
+            };
+
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send(JSON.stringify({ validationUrl: url }));
+        });
+    }
+
+    // 付款
+    function paymentProcess(data) {
+        return new Promise(function (resolve, reject) {
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/applepay/paymentProcess');
+            xhr.onload = function () {
+                if (this.status >= 200 && this.status < 300) {
+                    debugger
+                    resolve(JSON.parse(xhr.response));
+                } else {
+                    reject({
+                        status: this.status,
+                        statusText: xhr.statusText
+                    });
+                }
+            };
+
+            xhr.onerror = function () {
+                reject({
+                    status: this.status,
+                    statusText: xhr.statusText
+                });
+            };
+
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send(JSON.stringify(data));
+        });
+    }
+</script>
+</body>
+
+</html>

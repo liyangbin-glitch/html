@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .cta_guide {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: url('./images/banner_bg.png') center center/100% 100%;
+      padding: 50px 62px;
+      box-sizing: border-box;
+    }
+
+    .cta_guide_title {
+      display: flex;
+      align-items: center;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 40px;
+      color: #416BFF;
+    }
+
+    .cta_guide_title span {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 50px;
+      color: #FFFFFF;
+      padding: 0 11px 0 19px;
+      margin-left: 8px;
+      height: 50px;
+      background: url('./images/off.png') center center/100% 100%;
+    }
+
+    .cta_guide_desc {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 28px;
+      color: #416BFF;
+      margin-top: 8px;
+    }
+
+    .cta_guide_card {
+      margin-top: 32px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cta_guide_pro {
+      width: 302px;
+    }
+
+    .cta_guide_pro_top {
+      background: url('./images/card_top.png') center center/100% 100%;
+      text-align: center;
+      padding: 24px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .cta_guide_pro_img {
+      width: 40px;
+    }
+
+    .cta_guide_pro_title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 28px;
+      color: #FFFFFF;
+      margin-top: 8px;
+    }
+
+    .cta_guide_pro_price {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #FFFFFF;
+      margin-top: 20px;
+      margin-bottom: 16px;
+      text-shadow: 0px 4px 12px #3750D53D;
+    }
+
+    .cta_guide_pro_license {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 209px;
+      margin: 0 auto;
+      line-height: 32px;
+      border-radius: 37px;
+      background: linear-gradient(138.98deg, #FFFFFF -73.79%, rgba(255, 255, 255, 0) 45.05%);
+      box-shadow: 4px 4px 24px 0px #3750D51F;
+      border: 1px solid #F6FBFF;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .cta_guide_pro_license img {
+      width: 18px;
+      margin-right: 5px;
+    }
+
+    .cta_guide_pro_bottom {
+      margin-top: -220px;
+      padding: 24px;
+      padding-top: 220px;
+      background: url('./images/card_buttom.png') center center/100% 100%;
+      box-shadow: 6px 4px 24px 0px #3750D51F;
+      border-radius: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta_guide_pro_info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 11px;
+    }
+
+    .cta_guide_pro_year {
+      font-size: 14px;
+      line-height: 24px;
+      color: #414141;
+    }
+
+    .cta_guide_pro_info_price {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #416BFF;
+    }
+
+    .cta_guide_adobe {
+      margin-left: -22px;
+      padding: 24px;
+      padding-left: 48px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+      border-radius: 0 24px 24px 0;
+      text-align: center;
+    }
+
+    .cta_guide_adobe_img {
+      width: 36px;
+    }
+
+    .cta_guide_adobe_title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 28px;
+      color: #414141;
+      margin-top: 12px;
+    }
+
+    .cta_guide_adobe_desc {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 28px;
+      color: #717171;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #0000000A;
+      margin-bottom: 12px;
+    }
+
+    .cta_guide_adobe_info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 11px;
+    }
+
+    .cta_guide_adobe_year {
+      font-size: 14px;
+      line-height: 24px;
+      color: #616161;
+    }
+
+    .cta_guide_adobe_info_price {
+      color: #414141;
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .cta_guide_link {
+      display: flex;
+      margin-top: 32px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta_guide_link a {
+      border-radius: 40px;
+      display: block;
+      width: 238px;
+      line-height: 46px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .cta_guide_download {
+      box-shadow: 4px 4px 24px 0px #3750D51F;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .cta_guide_download span {
+      display: block;
+      border-radius: inherit;
+      background: linear-gradient(113.41deg, #7795FD 0%, #4886FF 100%);
+      position: relative;
+      width: 100%;
+      height: 46px;
+      z-index: 2;
+    }
+
+    .cta_guide_download:hover span {
+      background: linear-gradient(113.41deg, #829dea 0%, #73a1ff 100%);
+    }
+
+    .cta_guide_download::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1;
+      margin: -3px;
+      border-radius: inherit;
+      background: linear-gradient(81.32deg, #849deb 0%, #4886FF 100%);
+    }
+
+    .cta_guide_download:hover.cta_guide_download::before {
+      background: linear-gradient(113.41deg, #a4bafd 0%, #73a1ff 100%);
+    }
+
+    a.cta_guide_contact {
+      margin-left: 12px;
+      line-height: 52px;
+      border: 3px solid #416BFF;
+      color: #416BFF;
+      box-shadow: 4px 4px 24px 0px #3750D51F;
+    }
+
+    .cta_guide_contact:hover {
+      background: #416BFF33;
+    }
+
+    @media screen and (max-width: 929px) {
+      .cta_guide {
+        max-width: 320px;
+        background: url('./images/banner_bg_mobile.png') center center/100% 100%;
+        padding: 24px 9px;
+      }
+
+      .cta_guide_pro {
+        width: 100%;
+      }
+
+      .cta_guide_title {
+        text-align: left;
+        align-items: start;
+        flex-direction: column;
+        font-size: 24px;
+        line-height: 32px;
+        padding-left: 13px;
+      }
+
+      .cta_guide_title span {
+        margin-top: 8px;
+        font-size: 28px;
+        padding: 0 9px 0 19px;
+        margin-left: 0px;
+      }
+
+      .cta_guide_desc {
+        font-size: 16px;
+        line-height: 24px;
+        padding-left: 13px;
+      }
+
+      .cta_guide_card {
+        margin-top: 16px;
+        flex-direction: column;
+      }
+
+      .cta_guide_adobe {
+        width: 100%;
+        box-sizing: border-box;
+        margin-left: 0px;
+        margin-top: -20px;
+        padding: 24px;
+        padding-left: 24px;
+        padding-top: 40px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+        border-radius: 0 0 24px 24px;
+        text-align: center;
+      }
+
+      .cta_guide_adobe_img {
+        width: 36px;
+        margin-right: 12px;
+      }
+
+      .cta_guide_adobe_top {
+        display: flex;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #0000000A;
+      }
+
+      .cta_guide_adobe_title {
+        font-size: 13px;
+        line-height: 20px;
+        margin-top: 0px;
+      }
+
+      .cta_guide_adobe_desc {
+        font-size: 12px;
+        line-height: 16px;
+        padding-bottom: 0px;
+        border-bottom: none;
+        margin-bottom: 0px;
+        text-align: left;
+      }
+
+      .cta_guide_adobe_info {
+        display: none
+      }
+
+      .cta_guide_adobe_laster_info {
+        display: flex;
+      }
+
+      .cta_guide_link {
+        flex-wrap: wrap;
+      }
+
+      a.cta_guide_contact {
+        margin-left: 0px;
+        margin-top: 20px;
+        line-height: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cta_guide">
+    <div class="cta_guide_title">
+      Savings with up to
+      <span>93.05% </span>
+    </div>
+    <div class="cta_guide_desc">
+      Act now and enjoy lifetime access with one purchase.
+    </div>
+    <div class="cta_guide_card">
+      <div class="cta_guide_pro">
+        <div class="cta_guide_pro_top">
+          <img src="./images/pdfreaderpro.png" class="cta_guide_pro_img" />
+          <div class="cta_guide_pro_title">PDF Reader Pro for Teams</div>
+          <div class="cta_guide_pro_price">US $299.96</div>
+          <div class="cta_guide_pro_license">
+            <img src="./images/card.png" alt="card">
+            Permanent License
+          </div>
+        </div>
+        <div class="cta_guide_pro_bottom">
+          <div class="cta_guide_pro_info">
+            <div class="cta_guide_pro_year">1st year cost</div>
+            <div class="cta_guide_pro_info_price">US $299.96</div>
+          </div>
+          <div class="cta_guide_pro_info">
+            <div class="cta_guide_pro_year">2nd year cost</div>
+            <div class="cta_guide_pro_info_price">Free</div>
+          </div>
+          <div class="cta_guide_pro_info">
+            <div class="cta_guide_pro_year">3rd year cost</div>
+            <div class="cta_guide_pro_info_price">Free</div>
+          </div>
+          <div class="cta_guide_pro_info">
+            <div class="cta_guide_pro_year">Total 3-Year cost</div>
+            <div class="cta_guide_pro_info_price">US $299.96</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta_guide_adobe">
+        <div class="cta_guide_adobe_top">
+          <img src="./images/adobe.png" alt="adobe" class="cta_guide_adobe_img">
+          <div class="cta_guide_adobe_text">
+            <div class="cta_guide_adobe_title">Adobe Acrobat Pro for Teams</div>
+            <div class="cta_guide_adobe_desc">(Annual Subscription)</div>
+          </div>
+        </div>
+        <div class="cta_guide_adobe_info">
+          <div class="cta_guide_adobe_year">1st year cost</div>
+          <div class="cta_guide_adobe_info_price">US $1439.40</div>
+        </div>
+        <div class="cta_guide_adobe_info">
+          <div class="cta_guide_adobe_year">2nd year cost</div>
+          <div class="cta_guide_adobe_info_price">US $1439.40</div>
+        </div>
+        <div class="cta_guide_adobe_info">
+          <div class="cta_guide_adobe_year">3rd year cost</div>
+          <div class="cta_guide_adobe_info_price">US $1439.40</div>
+        </div>
+        <div class="cta_guide_adobe_info cta_guide_adobe_laster_info">
+          <div class="cta_guide_adobe_year">Total 3-Year cost</div>
+          <div class="cta_guide_adobe_info_price">US $4318.20</div>
+        </div>
+      </div>
+    </div>
+    <div class="cta_guide_link">
+      <a href="/store?mode=team" class="cta_guide_download"><span>Purchase Now</span></a>
+      <a href="/vpp-purchase-program" class="cta_guide_contact">Contact Us to save on</a>
+    </div>
+  </div>
+</body>
+
+</html>

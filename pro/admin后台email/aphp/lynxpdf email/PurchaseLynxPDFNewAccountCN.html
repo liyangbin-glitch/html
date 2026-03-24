@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Purchase success invoice</title>
+    <meta charset=\'utf-8\' />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+</head>
+
+<body style="margin: 0; padding: 0;">
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-family: Helvetica; margin: 0; padding: 0; background: #F1F5FF;">
+    <tr>
+        <td>
+            <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="border-collapse: collapse; background-color: #fff; padding: 0 40px;">
+                <!-- 头部 -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                                <td style="padding-top: 40px;">
+                                    <a href="https://lynxpdf.com">
+                                        <img src="https://pdfreaderpro-us.oss-us-east-1.aliyuncs.com/email/logo.png" alt="PDF Technologies" width="180">
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- 标题 -->
+                <tr>
+                    <td style="padding: 0 40px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                                <td style="padding-top: 46px;">
+                                    <div style="font-size: 20px; line-height: 28px; color: #121E3F; font-family:Rubik;">
+                                        嗨，${name}，
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 28px;">
+                                    <div style="font-size: 20px; line-height: 28px; color: #121E3F; font-family:Rubik;">
+                                        感谢您选择 LynxPDF，欢迎！您已成功从我们的免费试用平台升级，获得 LynxPDF 的完整体验。<br>
+                                        我们非常感谢您的惠顾，并很高兴您加入我们。现在，准备好提升您的 PDF 体验吧！
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 40px; color: #121e3f; font-size: 16px; font-family: Rubik; line-height: 24px; vertical-align:middle">
+                                    此致，
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color: #121e3f; font-size: 16px; font-family: Rubik; line-height: 24px">
+                                    <span style="padding-bottom: 20px; width: 100%; display: block">LynxPDF 团队 💙</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top: 28px"></td>
+                </tr>
+                <!-- 主体 -->
+                <tr>
+                    <td style="padding: 0 20px;">
+                        <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; background: #FAFAFA;padding: 20px;">
+                            <tr>
+                                <td style="padding: 30px 20px 10px;">
+                                    <div style="font-weight: bold;font-size: 20px; line-height: 24px; color: #121E3F;">订单信息</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="margin: 0 20px; height: 1px; background: #DCDFE9;"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 16px; padding-left: 20px; font-weight: bold; font-size: 16px; line-height: 18.4px; color: #747D98;">名称:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${name}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">组织名称:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${company}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">订单号:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${order_number}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 20px; padding-left: 20px; font-size: 16px; line-height: 18.4px; color: #121E3F;">价格:</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top: 8px; padding-left: 20px; padding-bottom: 20px; font-size: 20px; line-height: 28px; color: #121E3F;">${price}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- 列表 -->
+                <tr>
+                    <td style="padding: 20px;"></td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 0 20px;">
+                        <table cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td style="padding:20px; background: #FAFAFA;">
+                                    <table cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding-top: 10px; padding-bottom: 10px;">
+                                                <div style="font-weight: bold;font-size: 20px; line-height: 24px; color: #121E3F;">登录信息</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div style="height: 1px; background: #DCDFE9;"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-size: 16px; line-height: 18.4px; color: #121E3F; padding-top: 20px;">要开始编辑您的文档、管理团队成员的许可证等，请点击下方访问您的管理控制台。</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 16px; font-size: 16px; line-height: 18.4px; color: #747D98;">用户账号:</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 8px; font-size: 20px; line-height: 28px; color: #121E3F;">${email}</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">密码:</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 8px; font-size: 20px; line-height: 28px; color: #121E3F;">${password}</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">登录链接:</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 8px; padding-bottom: 20px; font-size: 16px; line-height: 19px;"><a href="${url}/login" style="color: #3B99FC;">点击此处</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding-top: 20px; font-size: 16px; line-height: 18.4px; color: #747D98;">
+                                                出于安全原因，请在登录完成后更改或重置您的密码。
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td
+                            style="font-family:Rubik;padding:40px 40px 16px;font-weight:bold;font-size:20px;line-height:20px;color:#121e3f">
+                        需要帮助吗？
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-family:Rubik;padding:0 40px 40px;font-size:16px;line-height:20px;color:#121e3f">
+                        <a
+                            href="https://file.pdfreaderpro.com/download/Admin Console Guidelines.pdf" style="color:#3b99fc"
+                            target="_blank"
+                            data-saferedirecturl="https://file.pdfreaderpro.com/download/Admin Console Guidelines.pdf">点击此处</a>访问我们关于如何使用 LynxPDF 管理控制台的完整指南。
+                    </td>
+                </tr>
+                ${footer}
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+
+</html>

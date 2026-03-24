@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <table border="0" cellpadding="0" cellspacing="0" width="100%"
+    style="font-family: Helvetica; margin: 0; padding: 0; background: #F1F5FF;">
+    <tr>
+      <td>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="724"
+          style="border-collapse: collapse; background-color: #fff; padding: 0 40px;">
+          <tr>
+            <td style="padding: 40px 40px 76px;">
+              <table border="0" cellpadding="0" cellspacing="0"
+                style="border-collapse: collapse; width: 100%; padding: 0; font-size: 0;">
+                <tr>
+                  <td style="padding-bottom: 12px; border-bottom: 1px solid #B7BABF;">
+                    <a href="https://www.pdfreaderpro.com/" style="text-decoration: none;">
+                      <img src="https://member-system-backend.oss-us-east-1.aliyuncs.com/email/pdf.png"
+                        alt="PDF Technologies" height="36">
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 24px;">
+                    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+                      <tr>
+                        <td width="220" style="
+                        font-weight: 700;
+                        font-size: 12px;
+                        line-height: 14px;
+                        color: #101828;
+                        ">
+                          Signing Task Name:
+                        </td>
+                        <td width="424" style="
+                        background: #F6F6F8;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        line-height: 18px;
+                        color: #101828;
+                        ">
+                          <div style="padding: 4px 10px;" th:text="${taskName}">
+                            Value Task Name - Value Task Name, Test 1234567890, 1234567890, 12345678901234567890
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="6"></td>
+                      </tr>
+                      <tr>
+                        <td width="220" style="
+                        font-weight: 700;
+                        font-size: 12px;
+                        line-height: 14px;
+                        color: #101828;
+                        ">
+                          Document ID:
+                        </td>
+                        <td width="424" style="
+                        background: #F6F6F8;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        line-height: 18px;
+                        color: #101828;
+                        ">
+                          <div style="padding: 4px 10px;" th:text="${documentId}">
+                            1234567890
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="6"></td>
+                      </tr>
+                      <tr>
+                        <td width="220" style="
+                        font-weight: 700;
+                        font-size: 12px;
+                        line-height: 14px;
+                        color: #101828;
+                        ">
+                          Signing Initiator:
+                        </td>
+                        <td width="424" style="
+                        background: #F6F6F8;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        line-height: 18px;
+                        color: #101828;
+                        ">
+                          <div style="padding: 4px 10px;" th:text="${initiatorName}">
+                            Luca
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="6"></td>
+                      </tr>
+                      <tr>
+                        <td width="220" style="
+                        font-weight: 700;
+                        font-size: 12px;
+                        line-height: 14px;
+                        color: #101828;
+                        ">
+                          Signing Initiator‘s Email:
+                        </td>
+                        <td width="424" style="
+                        background: #F6F6F8;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        line-height: 18px;
+                        color: #101828;
+                        ">
+                          <div style="padding: 4px 10px;" th:text="${initiatorEmail}">
+                            luca@gmail.com
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="6"></td>
+                      </tr>
+                      <tr>
+                        <td width="220" style="
+                        font-weight: 700;
+                        font-size: 12px;
+                        line-height: 14px;
+                        color: #101828;
+                        ">
+                          Signing Completion Time:
+                        </td>
+                        <td width="424" style="
+                        background: #F6F6F8;
+                        border-radius: 4px;
+                        font-size: 12px;
+                        line-height: 18px;
+                        color: #101828;
+                        ">
+                          <div style="padding: 4px 10px;" th:text="${completionTime}">
+                            05/20/2025 04:06:01 UTC+00:00
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- 签名人 -->
+                <tr>
+                  <td style="padding-top: 24px;">
+                    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+                      <tr>
+                        <td style="padding: 4px 10px;
+                        background: #101828;
+                        font-weight: 700;
+                        font-size: 14px;
+                        line-height: 150%;
+                        color: #FFFFFF;
+                        border-radius: 4px 4px 0 0;
+                        ">
+                          Signer(s)
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <table border="0" cellpadding="0" cellspacing="0"
+                            style="border-collapse: collapse; width: 100%; border-bottom: 1px solid #E2E3E5;">
+                            <tr>
+                              <td width="220" style="padding: 8px 0 4px 10px; 
+                              background: #F1F1F2;
+                              font-weight: 700;
+                              font-size: 11px;
+                              line-height: 100%;
+                              color: #404653;
+                              border-top: 1px solid #E2E3E5;
+                              border-left: 1px solid #E2E3E5;
+                                ">
+                                Name
+                              </td>
+                              <td width="424" style="padding: 8px 0 4px 10px; 
+                              background: #F1F1F2;
+                              font-weight: 700;
+                              font-size: 11px;
+                              line-height: 100%;
+                              color: #404653;
+                              border-top: 1px solid #E2E3E5;
+                              border-right: 1px solid #E2E3E5;
+                                ">
+                                Email
+                              </td>
+                            </tr>
+                            <tr th:each="signer : ${signers}">
+                              <td width="220" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              border-top: 1px solid #E2E3E5;
+                              border-left: 1px solid #E2E3E5;
+                                " th:text="${signer.name}">
+                                Oliver Smith
+                              </td>
+                              <td width="424" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              border-top: 1px solid #E2E3E5;
+                              border-right: 1px solid #E2E3E5;
+                                " th:text="${signer.email}">
+                                oliver.smith@example.com
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- 抄送人 -->
+                <tr>
+                  <td style="padding-top: 24px;">
+                    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+                      <tr>
+                        <td style="padding: 4px 10px;
+                        background: #101828;
+                        font-weight: 700;
+                        font-size: 14px;
+                        line-height: 150%;
+                        color: #FFFFFF;
+                        border-radius: 4px 4px 0 0;
+                        ">
+                          CC Recipient(s)
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <table border="0" cellpadding="0" cellspacing="0"
+                            style="border-collapse: collapse; width: 100%; border-bottom: 1px solid #E2E3E5;">
+                            <tr>
+                              <td width="220" style="padding: 8px 0 4px 10px; 
+                              background: #F1F1F2;
+                              font-weight: 700;
+                              font-size: 11px;
+                              line-height: 100%;
+                              color: #404653;
+                              border-top: 1px solid #E2E3E5;
+                              border-left: 1px solid #E2E3E5;
+                                ">
+                                Name
+                              </td>
+                              <td width="424" style="padding: 8px 0 4px 10px; 
+                              background: #F1F1F2;
+                              font-weight: 700;
+                              font-size: 11px;
+                              line-height: 100%;
+                              color: #404653;
+                              border-top: 1px solid #E2E3E5;
+                              border-right: 1px solid #E2E3E5;
+                                ">
+                                Email
+                              </td>
+                            </tr>
+                            <tr th:each="recipient : ${ccRecipients}">
+                              <td width="220" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              border-top: 1px solid #E2E3E5;
+                              border-left: 1px solid #E2E3E5;
+                                " th:text="${recipient.name}">
+                                Oliver Smith
+                              </td>
+                              <td width="424" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              border-top: 1px solid #E2E3E5;
+                              border-right: 1px solid #E2E3E5;
+                                " th:text="${recipient.email}">
+                                oliver.smith@example.com
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- 操作日志 -->
+                <tr>
+                  <td style="padding-top: 24px;">
+                    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+                      <tr>
+                        <td style="padding: 4px 10px;
+                        background: #101828;
+                        font-weight: 700;
+                        font-size: 14px;
+                        line-height: 150%;
+                        color: #FFFFFF;
+                        border-radius: 4px 4px 0 0;
+                        ">
+                          Action History
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <table border="0" cellpadding="0" cellspacing="0"
+                            style="border-collapse: collapse; width: 100%; border-bottom: 1px solid #E2E3E5;">
+                            <tr>
+                              <td width="20%" style="padding: 8px 0 4px 10px; 
+                        background: #F1F1F2;
+                        font-weight: 700;
+                        font-size: 11px;
+                        line-height: 13px;
+                        color: #404653;
+                        border-top: 1px solid #E2E3E5;
+                        border-left: 1px solid #E2E3E5;
+                          ">
+                                Action History and Timestamps
+                              </td>
+                              <td width="20%" style="padding: 8px 0 4px 10px; 
+                        background: #F1F1F2;
+                        font-weight: 700;
+                        font-size: 11px;
+                        line-height: 13px;
+                        color: #404653;
+                        border-top: 1px solid #E2E3E5;
+                          ">
+                                Signer's Name
+                              </td>
+                              <td width="20%" style="padding: 8px 0 4px 10px; 
+                        background: #F1F1F2;
+                        font-weight: 700;
+                        font-size: 11px;
+                        line-height: 13px;
+                        color: #404653;
+                        border-top: 1px solid #E2E3E5;
+                          ">
+                                Email
+                              </td>
+                              <td width="20%" style="padding: 8px 0 4px 10px; 
+                        background: #F1F1F2;
+                        font-weight: 700;
+                        font-size: 11px;
+                        line-height: 13px;
+                        color: #404653;
+                        border-top: 1px solid #E2E3E5;
+                          ">
+                                Signing Method
+                              </td>
+                              <td width="20%" style="padding: 8px 0 4px 10px; 
+                        background: #F1F1F2;
+                        font-weight: 700;
+                        font-size: 11px;
+                        line-height: 13px;
+                        color: #404653;
+                        border-top: 1px solid #E2E3E5;
+                        border-right: 1px solid #E2E3E5;
+                          ">
+                                IP Address & Device Model
+                              </td>
+                            </tr>
+                            <tr th:each="action : ${actions}">
+                              <td width="20%" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              vertical-align: top;
+                              border-top: 1px solid #E2E3E5;
+                              border-left: 1px solid #E2E3E5;
+                                ">
+                                <span th:text="${action.timestamp}">05/20/2025 03:02:23 UTC+00:00</span>
+                                <br>
+                                <span style="font-weight: 700;" th:text="${action.actionType}">Signing Sent</span>
+                              </td>
+                              <td width="20%" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              vertical-align: top;
+                              border-top: 1px solid #E2E3E5;
+                                " th:text="${action.signerName}">
+                                Oliver Smith
+                              </td>
+                              <td width="20%" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              vertical-align: top;
+                              border-top: 1px solid #E2E3E5;
+                                " th:text="${action.email}">
+                                oliver.smith@example.com
+                              </td>
+                              <td width="20%" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              line-height: 150%;
+                              color: #101828;
+                              vertical-align: top;
+                              border-top: 1px solid #E2E3E5;
+                                " th:text="${action.signingMethod}">
+                                Remote Signing
+                              </td>
+                              <td width="20%" style="padding: 4px 0 4px 10px; 
+                              font-size: 12px;
+                              vertical-align: top;
+                              line-height: 150%;
+                              color: #101828;
+                              border-top: 1px solid #E2E3E5;
+                              border-right: 1px solid #E2E3E5;
+                                " th:text="${action.ipAndDevice}">
+                                218.77.110.116
+                                PDF Reader Pro on Mac OS X 10.15.7 Mac
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td height="36"></td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 12px;
+                  padding-bottom: 12px;
+                  border-top: #B7BABF 1px solid;
+                  font-weight: 700;
+                  font-size: 14px;
+                  line-height: 16px;
+                  color: #101828;
+                  ">
+                    Signing Method Definitions
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 10px;
+                  border-radius: 4px;
+                  background: #F6F6F8;
+                  font-size: 12px;
+                  line-height: 150%;
+                  color: #404653;
+                  ">
+                    <span style="font-weight: 700;">Remote Signing:</span> The task initiator sends a document signing
+                    invitation remotely. The signer must log in to PDF Reader Pro to complete the document signing.
+                    <br>
+                    <span style="font-weight: 700;">Self-Signing:</span> The signer is the same person who created the
+                    signing task
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>

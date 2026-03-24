@@ -1,0 +1,37 @@
+{
+  "name": "{{bill_to_name}}",
+  "email": "{{bill_to_email}}",
+  "tax": 5,
+  "items": [
+    {
+      "index": 1,
+      "products": "ComPDFKit Enterprise",
+      "count": "2",
+      "price": 1500.00
+    },
+    {
+      "index": 1,
+      "products": "ComPDFKit Enterprise",
+      "count": "2",
+      "price": 1500.00
+    },
+    {
+      "index": 1,
+      "products": "ComPDFKit Enterprise",
+      "count": "2",
+      "price": 1500.00
+    },
+    {
+      "index": 1,
+      "products": "ComPDFKit Enterprise",
+      "count": "2",
+      "price": 1500.00
+    },
+    {
+      "index": 1,
+      "products": "ComPDFKit Enterprise",
+      "count": "2",
+      "price": 15000.00
+    }
+  ]
+}

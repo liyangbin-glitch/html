@@ -1,0 +1,282 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset='utf-8' />
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+</head>
+
+<body style="margin: 0; padding: 0;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%"
+    style="font-family: Helvetica; margin: 0; padding: 0; background: #F1F5FF;">
+    <tr>
+      <td>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="640"
+          style="border-collapse: collapse; background-color: #fff; padding: 0 40px;">
+          <!-- 头部 -->
+          <tr>
+            <td style="padding: 0 40px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="padding-top: 40px;">
+                    <a href="https://www.lynxpdf.com" style="text-decoration: none;">
+                      <img src="https://pdfreaderpro-us.oss-us-east-1.aliyuncs.com/email/logo.png"
+                        alt="PDF Technologies" width="180">
+                    </a>
+                  </td>
+                  <td style="padding-top: 40px; font-size: 32px; line-height: 38px; font-weight: 700; color: #515D7E;"
+                    align="right">
+                    INVOICE
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" align="right" style="padding-top: 16px;">
+                    <table align="right" cellpadding="0" cellspacing="0" width="auto"
+                      style="border-collapse: collapse; font-weight: bold; font-size: 13px; line-height: normal; color: #121E3F;">
+                      <tr>
+                        <td style="padding-right: 8px; text-align: right;">发票号码：</td>
+                        <td style="border: 1px solid #8A8EA8; padding: 2px 10px;">${billNo}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding-right: 8px; text-align: right;">发票日期：</td>
+                        <td style="border: 1px solid #8A8EA8; padding: 2px 10px;">${invoiceDate}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding-right: 8px; text-align: right;">页数：</td>
+                        <td style="border: 1px solid #8A8EA8; padding: 2px 10px;">1</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- 分割线 -->
+          <tr>
+            <td style="padding: 0 40px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="padding-top: 1px; border-bottom: 4px solid #F3F3F3;">
+                    &nbsp;&nbsp;&nbsp;
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- 主体 -->
+          <tr>
+            <td style="padding: 0 40px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td colspan="2" style="padding-top: 30px;">
+                    <div style="font-weight: bold;font-size: 13px; line-height: 15px; color: #121E3F;">收款方(Bill To):
+                    </div>
+                  </td>
+                  <td colspan="2" style="padding-top: 30px;">
+                    <div style="font-weight: bold;font-size: 13px; line-height: 15px; color: #121E3F;">开票方(Bill From):
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="120"
+                    style="width: 120px;padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    姓名</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F; word-break:break-all;">
+                    ${lastName}</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    公司名称</td>
+                  <td style="padding-top: 16px; font-size: 13px; line-height: 15px; color: #121E3F;">长沙凯钿软件 (KDAN 长沙办公室)
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    邮箱</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F; word-break:break-all;">
+                    ${email}</td>
+                  <td colspan="2"
+                    style="padding-top: 16px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    公司地址</td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    公司名称</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F; word-break:break-all;">
+                    ${company}</td>
+                  <td colspan="2" rowspan="2" width="220"
+                    style="width: 220px; padding-top: 8px; font-size: 13px; line-height: 24px; color: #121E3F;  vertical-align: top;">
+                    湖南省长沙市芙蓉区定王台街道建湘路393号长沙世茂环球金融中心4907- 4908号(KDAN 长沙办公室)</td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    公司地址</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    ${address}</td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    国家/地区</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F; word-break:break-all;">
+                    ${country}</td>
+                  <td colspan="2"
+                    style="padding-right: 20px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    联系邮箱</td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    邮政编码</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    ${zip}</td>
+                  <td colspan="2" style="font-size: 13px; line-height: 15px; color: #121E3F;">
+                    support@lynxpdf.com
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    style="padding-top: 16px; padding-right: 11px; font-weight: bold; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    省/州</td>
+                  <td
+                    style="padding-top: 16px; padding-right: 45px; font-size: 13px; line-height: 15px; color: #121E3F;">
+                    ${province}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- 虚线 -->
+          <tr>
+            <td style="padding: 0 40px 28px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="padding-top: 20px;">
+                    <img src="https://www.compdf.com/download/images/Line.png" alt="Line">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- 列表 -->
+          <tr>
+            <td
+              style="padding: 0px 40px 20px; color: #121E3F; font-family: Helvetica; font-size: 20px; font-style: normal; font-weight: 700; line-height: normal;">
+              发票明细：</td>
+          </tr>
+          <tr>
+            <td style="padding: 0px 40px;">
+              <table cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr style="background:#EFF1F5;color:#121E3F;">
+                  <td
+                    style="text-align:left;padding-left:10px; padding-right: 40px; text-align: left;font-size: 13px;height:40px;">
+                    产品</td>
+                  <td style="text-align:left;font-size:13px;height:40px;">付款方式</td>
+                  <td style="text-align:left;font-size:13px;height:40px;">数量</td>
+                  <td style="text-align:left;font-size:13px;height:40px;">金额</td>
+                </tr>
+
+                <tr style="height:64px;color:#333;">
+                  <td style="width:120px;height:70px;border-bottom: 2px solid #F3F3F3; padding-left: 10px;"
+                    align="left">
+                    <p style="font-size: 13px; line-height: 15px; font-weight: bold; color: #121E3F; margin: 0;">LynxPDF
+                    </p>
+                  </td>
+                  <td
+                    style="width: 125px;border-bottom: 2px solid #F3F3F3; font-size: 13px; line-height: 15px; color: #121E3F;text-align:left;">
+                    一次性付款
+                  </td>
+                  <td
+                    style="width: 59px;border-bottom: 2px solid #F3F3F3; font-size: 13px; line-height: 15px; color: #121E3F;text-align:left;">
+                    ${number}</td>
+                  <td
+                    style="width: 75px;border-bottom: 2px solid #F3F3F3; font-size: 13px; line-height: 15px; color: #121E3F;text-align:left;">
+                    ${currency} ${price}
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="3"
+                    style="padding-top: 16px; width: 100px; text-align:right; font-weight: bold; font-size: 16px; line-height: 18px; color: #121E3F; padding-right: 72px;">
+                    总计：</td>
+                  <td
+                    style="padding-top: 16px; width: 100px; text-align:left; font-weight: bold; font-size: 16px; line-height: 18px; color: #121E3F;">
+                    ${currency} ${total}</td>
+                </tr>
+                <tr>
+                  <td colspan="4"
+                    style="text-align:right; padding: 20px 0px 30px; font-size: 13px; line-height: 15px; color: #8E95A6;">
+                    本发票由系统自动生成，无需签名。
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- 虚线 -->
+          <tr>
+            <td style="padding: 0 40px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="padding-bottom: 28px;">
+                    <img src="https://www.compdf.com/download/images/Line.png" alt="Line">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 0 40px 40px;">
+              <table align="center" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td colspan="2" style="font-size: 20px; line-height: 24px; font-weight: bold; color: #121E3F;">
+                    银行转账支付信息：
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; font-weight: 700; color: #121E3F;">
+                    银行：</td>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; color: #121E3F;">农业银行长沙芙蓉支行</td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; font-weight: 700; color: #121E3F;">
+                    账号：</td>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; color: #121E3F;">18099914040001269
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; font-weight: 700; color: #121E3F;">
+                    户名：</td>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; color: #121E3F;">PDF TECHNOLOGIES,
+                    INC.</td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; font-weight: 700; color: #121E3F;">
+                    SWIFT 代码：</td>
+                  <td style="padding-top: 13px; font-size: 12px; line-height: 14px; color: #121E3F;">ABOCCNBJ180</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="font-size: 16px; line-height: 24px; padding-top: 28px; color: #333333;">
+                    如有疑问，请联系：
+                    </br>
+                    support@lynxpdf.com
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          bottomOfEmailString
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>

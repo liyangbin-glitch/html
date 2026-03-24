@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestones Timeline</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-header h1 {
+            font-size: 2.5rem;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .timeline {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+        
+        .milestone {
+            min-width: 100%;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .milestone-year {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .milestone-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .milestone-content p {
+            margin-bottom: 15px;
+        }
+        
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            border: none;
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .nav-arrow:hover {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .arrow-right {
+            right: 10px;
+        }
+        
+        .arrow-left {
+            left: 10px;
+        }
+        
+        .timeline-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .dot.active {
+            background-color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="timeline-container">
+        <div class="timeline-header">
+            <h1>Our Milestones</h1>
+        </div>
+        
+        <div class="timeline-wrapper">
+            <button class="nav-arrow arrow-left" onclick="moveTimeline(-1)">←</button>
+            <div class="timeline" id="timeline">
+                <!-- Milestones will be inserted here by JavaScript -->
+            </div>
+            <button class="nav-arrow arrow-right" onclick="moveTimeline(1)">→</button>
+        </div>
+        
+        <div class="timeline-dots" id="timelineDots">
+            <!-- Dots will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const milestones = [
+            {
+                year: "2021",
+                content: "Received 30 million + series B funding led by Dallas (a joint investment fund between Kansas Hancron Group and Maine), with participation from Talwanda Capital, Golden Asia Fund Venture (backed by MURG Bank and ITIR), and WI Harper Group."
+            },
+            {
+                year: "2023",
+                content: "Listed in Financial Times \"Asia-Pacific High-Group Companies 500\" (April 7) in Taiwan's IT & Software category."
+            },
+            {
+                year: "2024",
+                content: "Received Series B strategic Investment Team Kansas Hancron Group.<br><br>Socured strategic funding open led by Japan's ANAMAS Co., Ltd.<br><br>Global launch of LynnPDF (For Enterprise)."
+            }
+        ];
+
+        const timeline = document.getElementById('timeline');
+        const timelineDots = document.getElementById('timelineDots');
+        let currentIndex = milestones.length - 1; // Start with the latest milestone
+
+        // Initialize timeline
+        function initTimeline() {
+            // Add milestones to timeline
+            milestones.forEach(milestone => {
+                const milestoneElement = document.createElement('div');
+                milestoneElement.className = 'milestone';
+                milestoneElement.innerHTML = `
+                    <div class="milestone-year">${milestone.year}</div>
+                    <div class="milestone-content">${milestone.content}</div>
+                `;
+                timeline.appendChild(milestoneElement);
+            });
+
+            // Add dots for navigation
+            milestones.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = `dot ${index === currentIndex ? 'active' : ''}`;
+                dot.addEventListener('click', () => {
+                    goToMilestone(index);
+                });
+                timelineDots.appendChild(dot);
+            });
+
+            // Position the timeline to show the latest milestone
+            updateTimelinePosition();
+        }
+
+        // Move timeline left or right
+        function moveTimeline(direction) {
+            const newIndex = currentIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < milestones.length) {
+                currentIndex = newIndex;
+                updateTimelinePosition();
+                updateDots();
+            }
+        }
+
+        // Go directly to a specific milestone
+        function goToMilestone(index) {
+            currentIndex = index;
+            updateTimelinePosition();
+            updateDots();
+        }
+
+        // Update timeline position based on currentIndex
+        function updateTimelinePosition() {
+            const offset = -currentIndex * 100;
+            timeline.style.transform = `translateX(${offset}%)`;
+        }
+
+        // Update active dot
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize the timeline when page loads
+        window.onload = initTimeline;
+    </script>
+</body>
+</html>

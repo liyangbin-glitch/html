@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .page-container {
+      max-width: 1000px;
+      margin: 0 auto 2em auto;
+      padding-left: 1em;
+      padding-right: 1em;
+      text-align: center;
+    }
+    .grid {
+      display: block;
+    }
+    .grid > * {
+      padding: 1rem;
+    }
+    @media (min-width: 768px) {
+      .grid {
+        display: grid;
+        grid-auto-rows: 1fr;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .items-table {
+      font-size: smaller;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <h1>Sign up now</h1>
+    <div class="grid">
+      <div class="checkout-container">
+      </div>
+      <div>
+        <h3>Items</h3>
+        <table class="items-table">
+          <thead>
+          <tr>
+            <th>Product name</th>
+            <th>Price name</th>
+            <th>Quantity</th>
+            <th>Total</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td></td>
+            <td></td>
+            <td>0</td>
+            <td>00.00</td>
+          </tr>
+          </tbody>
+        </table>
+        <h3>Totals</h3>
+        <table>
+          <tbody>
+          <tr>
+            <td>One-time charges</td>
+            <td id="oneTimeTotal">0.00</td>
+          </tr>
+          <tr>
+            <td>Recurring charges</td>
+            <td id="recurringTotal">0.00</td>
+          </tr>
+          <tr>
+            <td>Discount</td>
+            <td id="discountTotal">0.00</td>
+          </tr>
+          <tr>
+            <td>Taxes</td>
+            <td id="taxTotal">0.00</td>
+          </tr>
+          <tr>
+            <td>Total today</td>
+            <td id="totalToday">0.00</td>
+          </tr>
+          </tbody>
+        </table>
+        <p>
+          <a href="#" onclick="switchPlan()"><b>Switch plan</b></a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <hr>
+    <p><small>
+      For the tutorial, check out:
+      <a href="https://developer.paddle.com/build/checkout/build-branded-inline-checkout?utm_source=dx&utm_medium=codepen">Build an inline checkout</a> -
+      <a href="https://developer.paddle.com/?utm_source=dx&utm_medium=codepen">
+        developer.paddle.com
+      </a>
+      </small></p>
+  </footer>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    function updateTable(event) {
+      if (!event.name) {
+        return;
+      }
+
+      console.log(event);
+
+      let items = event.data.items;
+      let totals = event.data.totals;
+      let recurringTotals = event.data.recurring_totals;
+
+      updateItemsTable(items);
+      updateSummaryTable(totals, recurringTotals);
+    }
+
+    function updateItemsTable(items) {
+      const itemsTableBody = document.querySelector('.items-table tbody');
+      itemsTableBody.innerHTML = '';
+
+      items.forEach(item => {
+        const newRow = createTableRow(item.product.name, item.price_name, item.quantity, item.totals.subtotal);
+        itemsTableBody.appendChild(newRow);
+      });
+    }
+
+    function createTableRow(productName, priceName, quantity, total) {
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>${productName}</td>
+        <td>${priceName}</td>
+        <td>${quantity}</td>
+        <td>${total.toFixed(2)}</td>
+      `;
+      return newRow;
+    }
+
+    function updateSummaryTable(totals, recurringTotals) {
+      document.getElementById('oneTimeTotal').textContent = (totals.subtotal - recurringTotals.subtotal).toFixed(2);
+      document.getElementById('recurringTotal').textContent = recurringTotals.subtotal.toFixed(2);
+      document.getElementById('discountTotal').textContent = totals.discount.toFixed(2);
+      document.getElementById('taxTotal').textContent = totals.tax.toFixed(2);
+      document.getElementById('totalToday').textContent = totals.total.toFixed(2);
+    }
+
+    Paddle.Environment.set("sandbox");
+    Paddle.Initialize({
+      token: "test_7d279f61a3499fed520f7cd8c08", // replace with a client-side token
+      eventCallback: updateTable
+    });
+
+    // define items
+    let monthItemsList = [
+      {
+        priceId: 'pri_01gsz8x8sawmvhz1pv30nge1ke',
+        quantity: 10
+      },
+      {
+        priceId: 'pri_01gsz95g2zrkagg294kpstx54r',
+        quantity: 1
+      },
+      {
+        priceId: 'pri_01gsz98e27ak2tyhexptwc58yk',
+        quantity: 1
+      }
+    ];
+    let yearItemsList = [
+      {
+        priceId: 'pri_01gsz8z1q1n00f12qt82y31smh',
+        quantity: 10
+      },
+      {
+        priceId: 'pri_01gsz96z29d88jrmsf2ztbfgjg',
+        quantity: 1
+      },
+      {
+        priceId: 'pri_01gsz98e27ak2tyhexptwc58yk',
+        quantity: 1
+      }
+    ];
+
+    // open checkout
+    function openCheckout(items){
+      Paddle.Checkout.open({
+        settings: {
+          displayMode: "inline",
+          frameTarget: "checkout-container",
+          frameInitialHeight: "450",
+          frameStyle: "width: 100%; min-width: 312px; background-color: transparent; border: none;",
+          allowedPaymentMethods: ["card"]
+        },
+        items: items,
+        customer: {
+          email: "jo@example.com",
+          address: {
+            countryCode: "US",
+            postalCode: "10021",
+          },
+        }
+      });
+    }
+
+    // switch plan
+    let isMonthly = true;
+
+    function switchPlan() {
+      openCheckout(monthItemsList)
+    }
+
+    // window.onload = openCheckout(monthItemsList)
+  </script>
+</body>
+</html>

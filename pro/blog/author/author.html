@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .cta__wrapper_author {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #0074F866;
+      padding: 32px;
+      position: relative;
+      box-sizing: content-box;
+    }
+
+    .cta__author_top {
+      display: flex;
+      justify-content: space-between;
+      margin-left: 88px;
+    }
+
+    .cta__author_top_left {
+      display: flex;
+    }
+
+    .cta__author_top_left_img {
+      position: absolute;
+      top: 50%;
+      left: 32px;
+      transform: translate(0%, -50%);
+    }
+
+    .cta__author_top_left_img img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 4px solid #0074F8;
+      box-sizing: border-box;
+    }
+
+    .cta__author_top_left_img svg {
+      position: absolute;
+      right: 0px;
+      bottom: 0;
+    }
+
+    .cta__author_title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #0074F8;
+    }
+
+    .cta__author_job {
+      font-size: 11px;
+      line-height: 16px;
+      color: #7E868F;
+    }
+
+    .cta__author_icon {
+      display: flex;
+    }
+
+    .cta__author_icon img {
+      border-radius: 50%;
+      background: #CED6E1;
+      width: 24px;
+      height: 24px;
+    }
+
+    .cta__author_icon img:hover {
+      background: #0773ED;
+    }
+
+    .cta__author_icon a+a {
+      margin-left: 12px;
+    }
+
+    .cta__author_desc {
+      margin-left: 88px;
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 16px;
+      color: #4F5862;
+    }
+
+    @media screen and (max-width: 929px) {
+
+      .cta__author_top_left_img {
+        top: 32px;
+        left: 32px;
+        transform: translate(0%, 0%);
+      }
+
+      .cta__author_top_left_img img {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #0074F8;
+      }
+
+      .cta__author_top_left_img svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .cta__author_top {
+        flex-direction: column;
+        margin-left: 52px;
+      }
+
+      .cta__author_icon {
+        margin-top: 8px;
+      }
+
+      .cta__author_desc {
+        margin-left: 0px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cta__wrapper_author">
+    <div class="cta__author_top_left_img">
+      <img
+        src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/blog/338401709799939/The%20Complete%20User%20Guide%20for%20PDF%20Reader%20Pro%20Team%20Plan%E3%80%90square%E3%80%91.png"
+        alt="person">
+      <svg width="27" height="26" viewBox="0 0 27 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="13.2496" cy="12.97" rx="12.8" ry="12.8001" fill="#0074F8" />
+        <path
+          d="M19.5201 18.0095L19.5202 18.0095L19.5218 18.0068C20.3839 16.58 20.7906 14.6802 20.7906 12.3524L20.7906 8.53893C20.7906 7.71692 20.1243 7.05056 19.3022 7.05056L16.4804 7.05055C15.6584 7.05055 14.992 7.71692 14.992 8.53893L14.992 12.5445C14.992 13.3665 15.6584 14.0328 16.4804 14.0328L17.1924 14.0328C17.485 14.0328 17.6318 14.2474 17.6109 14.4182C17.5736 14.7235 17.5072 15.0232 17.4116 15.3178C17.1241 16.1821 16.6212 16.8192 15.9007 17.2558C15.4477 17.5302 15.0764 18.0248 15.0764 18.6352L15.0764 19.0558C15.0764 19.5412 15.309 19.9736 15.6674 20.2316C16.0332 20.4949 16.5309 20.5736 17.0008 20.3397C18.0494 19.8177 18.8905 19.037 19.5201 18.0095ZM9.40328 15.2656L9.40316 15.2655L9.39983 15.2759C9.1112 16.1781 8.61272 16.826 7.91063 17.2554C7.46002 17.531 7.08269 18.0255 7.08269 18.6408L7.08269 19.0458C7.08269 19.5334 7.31737 19.9672 7.6783 20.2244C8.04691 20.4871 8.5475 20.562 9.01701 20.3212C10.0275 19.8032 10.8517 19.0385 11.4881 18.0396L11.4898 18.037C12.3791 16.6221 12.7969 14.7104 12.7969 12.3524L12.7969 8.53893C12.7969 7.71692 12.1306 7.05055 11.3086 7.05055L8.48674 7.05055C7.66474 7.05055 6.99837 7.71692 6.99837 8.53893L6.99837 12.5445C6.99837 13.3665 7.66474 14.0328 8.48674 14.0328L9.2207 14.0328C9.35374 14.0328 9.467 14.0851 9.53734 14.1551C9.60289 14.2203 9.63099 14.2976 9.61845 14.3867C9.57848 14.6707 9.5073 14.9635 9.40328 15.2656Z"
+          stroke="white" stroke-width="0.992248" />
+      </svg>
+    </div>
+    <div class="cta__author_top">
+      <div class="cta__author_top_text">
+        <div class="cta__author_title">Jan Stiedemann</div>
+        <div class="cta__author_job">Global Applications Representative</div>
+      </div>
+      <div class="cta__author_icon">
+        <!-- facebook -->
+        <a href="https://www.facebook.com/PDFProApp" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/facebook.png" alt="facebook">
+        </a>
+        <!-- linkedin -->
+        <a href="https://www.linkedin.com/company/pdf-reader-pro/" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/linkedin.png" alt="linkedin">
+        </a>
+        <!-- youtube -->
+        <a href="https://www.pdfreaderpro.com/" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/youtube.png" alt="youtube">
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.pdfreaderpro.com/" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/Instagram.png" alt="Instagram">
+        </a>
+        <!-- github -->
+        <a href="https://www.pdfreaderpro.com/" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/github.png" alt="github">
+        </a>
+        <!-- twitter -->
+        <a href="https://twitter.com/PDFReaderPro" target="_blank">
+          <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/twitter.png" alt="twitter">
+        </a>
+      </div>
+    </div>
+    <div class="cta__author_desc">
+      Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit
+      mollit. Exercitation veniam consequat sunt nostrud amet.Exercitation veniam consequat sunt nostrud amet.Amet minim
+      mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.
+    </div>
+  </div>
+</body>
+
+</html>

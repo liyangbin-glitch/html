@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<body>
+  <div class="page-container">
+    <h1>Sign up now</h1>
+    <a href="#!" class="paddle_button" data-override="https://sandbox-checkout-service.paddle.com/create/checkout/custom/eyJ0IjoiUERGIFJlYWRlciBQcm8gZm9yIFdpbmRvd3MiLCJpIjoiaHR0cHM6XC9cL3NhbmRib3gtc3RhdGljLnBhZGRsZS5jb21cL2Fzc2V0c1wvaW1hZ2VzXC9jaGVja291dFwvZGVmYXVsdF9wcm9kdWN0X2ljb24ucG5nIiwiciI6bnVsbCwiY20iOiIiLCJyZSI6MSwicCI6MjE1NjYsImNjIjp7IlVTRCI6IjI5Ljk5In0sImgiOiIyMjAyNDA3MTUwNTQ0NzgwMyIsInEiOjAsInEyIjoiMSIsImciOjc4Njg3MiwiZ2MiOiJVUyIsImQiOiIwIiwiYSI6W10sInYiOiIyNzYwIiwicyI6ImE3NGQzODA0MzgwYjAzMzE0NDI5ZmM2NzE5YmIyMmJkMTVhMmYyMTAxOGY4NGUzMjM1ZDQwZmNmZjcxMTk4NTc4YzliZmEyMGU3YWI4YjBjOGI3NzI2YTEzMzI5ZWRkOTVlMTQ2YzYxOGM3MTEzMDYxYjM0NGI1YmViMGQ0NjUyIn0=" data-email="name@email.com" data-method="overlay">Buy now</a>
+  </div>
+  <script src="https://cdn.paddle.com/paddle/paddle.js"></script>
+  <script>
+    Paddle.Environment.set('sandbox')
+    Paddle.Setup({
+      vendor: 2760, // replace with your vendor ID
+      eventCallback: function (eventData) {
+        console.log(eventData)
+      }
+    });
+  </script>
+</body>
+
+</html>

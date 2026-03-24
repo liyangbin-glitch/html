@@ -1,0 +1,70 @@
+<html>
+
+<head>
+  <title>My Checkout</title>
+  <meta charset="utf-8" />
+  <script src="https://cdn.paddle.com/paddle/paddle.js"></script>
+</head>
+
+<body>
+  <div>Subtotal: <span class="currency">US$</span><span id="subtotal">0.00</span></div>
+  <div>Tax: <span class="currency">US$</span><span id="tax">0.00</span></div>
+  <div>Total: <span class="currency">US$</span><span id="total">0.00</span></div>
+  <div id="recurringPrice"></div>
+  <div class="checkout-container"></div>
+  <script type="text/javascript">
+    // Paddle.Environment.set('sandbox')
+    Paddle.Setup({
+      vendor: 134050, // replace with your vendor ID
+      eventCallback: function (eventData) {
+        updatePrices(eventData);
+      }
+    });
+
+    function updatePrices(data) {
+      console.log(data)
+      var currencyLabels = document.querySelectorAll(".currency");
+      var subtotal = data.eventData.checkout.prices.customer.total - data.eventData.checkout.prices.customer.total_tax;
+
+      for(var i = 0; i < currencyLabels.length; i++) {
+        currencyLabels[i].innerHTML = data.eventData.checkout.prices.customer.currency + " ";
+      }
+
+      document.getElementById("subtotal").innerHTML = subtotal.toFixed(2);
+      document.getElementById("tax").innerHTML = data.eventData.checkout.prices.customer.total_tax;
+      document.getElementById("total").innerHTML = data.eventData.checkout.prices.customer.total;
+
+      if (data.eventData.checkout.recurring_prices) {
+        var recurringCurrency = data.eventData.checkout.recurring_prices.customer.currency;
+        var recurringTotal = data.eventData.checkout.recurring_prices.customer.total;
+        var intervalType = data.eventData.checkout.recurring_prices.interval.type;
+        var intervalCount = data.eventData.checkout.recurring_prices.interval.length;
+
+        if(intervalCount > 1) {
+          var recurringString = '<div class="is-line-label">Then</div><div class="is-line-value">'+recurringCurrency+" "+recurringTotal+" / "+intervalCount+" "+intervalType+"s</div>";
+        }
+        else {
+          var recurringString = '<div class="is-line-label">Then</div><div class="is-line-value">'+recurringCurrency+" "+recurringTotal+" / "+intervalType+"</div>";
+        }
+
+        document.getElementById("recurringPrice").innerHTML = recurringString;
+      }
+    }
+
+    Paddle.Checkout.open({
+      method: 'inline', // set to `inline`
+      // product: 68993, // replace with a product ID or plan ID
+      override : 'https://checkout-service.paddle.com/create/checkout/custom/eyJjYyI6eyJVU0QiOiIxNzk5LjAwIn0sInciOiJodHRwczpcL1wvY2hlY2tvdXQuY29tcGRmLmNvbVwvd2ViaG9va1wvY2FsbGJhY2tcL3BhZGRsZSIsInQiOiJDb21QREZLaXQgUERGIFNESyBmb3IgQW5kcm9pZChQbHVzKSIsImNtIjpudWxsLCJyZSI6MCwiaCI6IlRNTTY2Y2Q4YjIyZTBkODUiLCJxIjowLCJnIjo5NTIzMzMwNSwiZCI6MCwiYSI6W10sInYiOiIxMzQwNTAiLCJzIjoiNmM0ZWI3YWUxMTk3YjU4MWM3NTljMGU5ZjBmODA1Zjg4ZmEyNTdlMjAyMDMzMzg4Yzc1YjlmZWZhYTQ0MWRlMDNjYTYwN2E5NWQ4NGNkZThkNmUyOGIxNzNkNTYwOTI3YTFlOTIyYjViMTVjNjQzNzQxZWRlMGQ0YjM1ZjEzZGYifQ==',
+      // prices:[{"currency":"USD", "price":100}],
+      // success: 'https://www.pdfreaderpro.com/',
+      allowQuantity: false,
+      disableLogout: true,
+      frameTarget: 'checkout-container', // className of your checkout <div>
+      frameInitialHeight: 450, // 450 or above
+      // email: '2391411037@qq.com',
+      // frameStyle: 'width:100%; min-width:312px; background-color: transparent; border: none;' // `min-width` must be set to `286px` or above with checkout padding off; `312px` with checkout padding on.
+    });
+  </script>
+</body>
+
+</html>

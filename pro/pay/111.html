@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Pay</title>
+    <script src="https://pay.google.com/gp/p/js/pay.js" async></script>
+</head>
+<body>
+    <button id="googlePayButton">Pay with Google Pay</button>
+
+    <script>
+        // 初始化 Google Pay
+        const googlePayClient = new google.payments.api.PaymentsClient({ environment: 'TEST' });
+
+        // 配置支付数据
+        const paymentDataRequest = {
+            apiVersion: 2,
+            apiVersionMinor: 0,
+            allowedPaymentMethods: [{
+                type: 'CARD',
+                parameters: {
+                    allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+                    allowedCardNetworks: ['MASTERCARD', 'VISA']
+                },
+                tokenizationSpecification: {
+                    type: 'PAYMENT_GATEWAY',
+                    parameters: {
+                        'gateway': 'example',
+                        'gatewayMerchantId': 'exampleMerchantId'
+                    }
+                }
+            }],
+            merchantInfo: {
+                merchantId: 'your-merchant-id',
+                merchantName: 'Example Merchant'
+            },
+            transactionInfo: {
+                totalPriceStatus: 'FINAL',
+                totalPrice: '10.00',
+                currencyCode: 'USD',
+                countryCode: 'US'
+            }
+        };
+
+        // 显示 Google Pay 按钮
+        googlePayClient.isReadyToPay({ allowedPaymentMethods: paymentDataRequest.allowedPaymentMethods })
+            .then(function(response) {
+                if (response.result) {
+                    googlePayClient.createButton({
+                        onClick: onGooglePayButtonClicked
+                    }).appendTo(document.getElementById('googlePayButton'));
+                }
+            }).catch(function(err) {
+                console.error('Error showing Google Pay button:', err);
+            });
+
+        // 处理支付点击
+        function onGooglePayButtonClicked() {
+            googlePayClient.loadPaymentData(paymentDataRequest)
+                .then(function(paymentData) {
+                    // 在这里处理支付数据，通常是将数据发送到你的服务器
+                    console.log('Payment successful:', paymentData);
+                }).catch(function(err) {
+                    console.error('Payment failed:', err);
+                });
+        }
+    </script>
+</body>
+</html>

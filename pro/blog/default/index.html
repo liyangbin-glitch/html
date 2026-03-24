@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .cta__wrapper {
+      padding: 20px;
+      background: url("https://pdfreader-dev.oss-cn-shanghai.aliyuncs.com/blog/172671688790944/readerback.webp");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: bottom right;
+      background-color: #F4F8FF;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .cta__wrapper * {
+      font-family: Arial;
+    }
+
+    .cta__wrapper>img {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      max-width: 60px;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper>a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 234px;
+      min-height: 55px;
+      background-color: #8660FF;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: 0.4s ease all;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper>a+a {
+      margin-top: 8px;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper>a img {
+      width: 32px;
+      height: 32px;
+      margin-right: 4px;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper>a:hover {
+      background-color: #6c4cd1;
+    }
+
+    .cta__wrapper .cta__desc .button__wrapper>span {
+      display: inline-flex;
+      margin-bottom: 8px;
+      font-size: 16px;
+      line-height: 20px;
+      color: #8660FF;
+      font-weight: bold;
+    }
+
+    .cta__wrapper .cta__desc .list__items {
+      padding-left: 10px;
+      margin-bottom: 25px;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      margin-bottom: 13px;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list:last-child {
+      margin-bottom: 0px;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list .list__desc>p {
+      margin: 0px;
+      font-size: 16px;
+      line-height: 23px;
+      color: #0E1114;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list .list__desc>p span {
+      font-weight: bold;
+      color: #4982E6;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list>span {
+      display: inline-flex;
+      margin-right: 10px;
+    }
+
+    .cta__wrapper .cta__desc .list__items .elem__list>span img {
+      min-width: 36px;
+      max-width: 36px;
+    }
+
+    .cta__wrapper .cta__desc>h2 {
+      margin-top: 0px;
+      margin-bottom: 18px;
+      color: #0E1114;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: bold;
+    }
+
+    .cta__wrapper .cta__desc>h2 span {
+      color: #4982E6;
+    }
+
+    @media screen and (max-width: 767px) {
+      .cta__wrapper .cta__desc .list__items .elem__list {
+        max-width: 300px;
+
+        & br {
+          display: none;
+        }
+      }
+    }
+
+    @media screen and (max-width: 575px) {
+      .cta__wrapper .cta__desc .list__items .elem__list {
+        max-width: 100%;
+      }
+
+      .cta__wrapper .cta__desc>h2 {
+        padding-right: 55px;
+      }
+
+      .cta__wrapper {
+        background: none;
+        background-color: #F4F8FF;
+      }
+
+      .cta__wrapper .cta__desc>h2 {
+        font-size: 21px;
+      }
+
+      .cta__wrapper>img {
+        max-width: 45px;
+        max-height: 45px;
+      }
+
+      .cta__wrapper {
+        padding: 15px;
+      }
+
+      .cta__wrapper>img {
+        top: 15px;
+        right: 15px;
+      }
+    }
+
+    @media screen and (max-width: 400px) {
+      .cta__wrapper>img {
+        max-width: 40px;
+      }
+
+      .cta__wrapper .cta__desc .button__wrapper>a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cta__wrapper">
+    <img src="https://pdfreader-dev.oss-cn-shanghai.aliyuncs.com/blog/809771688790757/pdfimage.png" width="60"
+      height="60" alt="pdfimage">
+    <div class="inner__cta">
+      <div class="cta__desc">
+        <h2>Navigate, edit, and convert PDFs <br> like a Pro with <span>PDF Reader Pro</span></h2>
+        <div class="list__items">
+          <div class="elem__list">
+            <span><img src="https://pdfreader-dev.oss-cn-shanghai.aliyuncs.com/blog/917811688790928/check.webp"
+                width="36" height="36" alt="check"></span>
+            <div class="list__desc">
+              <p><span>Easily customize PDFs:</span> Edit text, images, <br> pages, and annotations with ease.</p>
+            </div>
+          </div>
+          <div class="elem__list">
+            <span><img src="https://pdfreader-dev.oss-cn-shanghai.aliyuncs.com/blog/917811688790928/check.webp"
+                width="36" height="36" alt="check"></span>
+            <div class="list__desc">
+              <p><span>Advanced PDF conversion: </span> Supports <br> multi-format document processing with OCR.</p>
+            </div>
+          </div>
+          <div class="elem__list">
+            <span><img src="https://pdfreader-dev.oss-cn-shanghai.aliyuncs.com/blog/917811688790928/check.webp"
+                width="36" height="36" alt="check"></span>
+            <div class="list__desc">
+              <p><span>Seamless workflow</span> on Mac, Windows, iOS, <br> and Android.</p>
+            </div>
+          </div>
+        </div>
+        <div class="button__wrapper">
+          <span>Don’t let PDFs slow your efficiency</span>
+          <a href="https://www.pdfreaderpro.com/downloading">
+            <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/ios.png" alt="ios"> DOWNLOAD NOW
+          </a>
+          <a href="https://www.pdfreaderpro.com/windows/download">
+            <img src="https://pdfreaderpro.oss-cn-shanghai.aliyuncs.com/advertise/windows_icon.png" alt="windows">
+            DOWNLOAD NOW
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

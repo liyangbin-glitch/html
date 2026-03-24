@@ -1,0 +1,463 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset='utf-8' />
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+</head>
+
+<body style="margin: 0; padding: 0; font-family: Poppins;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%"
+    style="border-collapse: collapse; font-family: Poppins; font-size: 0;">
+    <tr>
+      <td style=" border: 12px solid #1460F3; background: #1460F3;">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td style=" padding: 24px 38px; border-radius: 8px; background: #FFFFFF;">
+              <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td style="
+                    font-style: Italic;
+                    font-size: 30px;
+                    line-height: 38px;
+                    text-align: center;
+                    color: #15305E;
+                    ">
+                    {{ School_name }}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="
+                  padding-top: 8px;
+                  font-weight: 700;
+                  font-style: Italic;
+                  font-size: 16px;
+                  line-height: 20px;
+                  text-align: center;
+                  color: #15305E;
+                  ">
+                    Transcript of Records
+                  </td>
+                </tr>
+                <tr>
+                  <td style="
+                  padding-top: 8px;
+                  font-weight: 700;
+                  font-style: Italic;
+                  font-size: 9px;
+                  line-height: 11px;
+                  text-align: center;
+                  padding-bottom: 16px;
+                  border-bottom: 1px solid #E2E3E5;
+                  ">
+                    The University of Porthaven's motto, "Veritas Lux Mea," embodies our commitment to truth and
+                    knowledge.
+                  </td>
+                </tr>
+                <tr>
+                  <td height="180" style="padding: 16px 20px; border-bottom: 1px solid #E2E3E5; vertical-align: top;">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td colspan="2" style="
+                        font-weight: 600;
+                        font-size: 14px;
+                        line-height: 20px;
+                        color: #0C131F;
+                        ">
+                          Student Information
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="8"></td>
+                      </tr>
+                      <tr>
+                        <td width="120" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #0C131F;
+                        ">
+                          Name
+                        </td>
+                        <td width="360" style="
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #52555F;
+                        ">
+                          {{ Stu_name }}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="8"></td>
+                      </tr>
+                      <tr>
+                        <td width="120" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #0C131F;
+                        ">
+                          Student ID
+                        </td>
+                        <td width="360" style="
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #52555F;
+                        ">
+                          {{ Stu_id }}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="8"></td>
+                      </tr>
+                      <tr>
+                        <td width="120" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #0C131F;
+                        ">
+                          Degree
+                        </td>
+                        <td width="360" style="
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #52555F;
+                        ">
+                          Bachelor of Science in Computer Science
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" height="8"></td>
+                      </tr>
+                      <tr>
+                        <td width="120" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #0C131F;
+                        ">
+                          Enrollment
+                        </td>
+                        <td width="360" style="
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #52555F;
+                        ">
+                          August 2021 - May 2025
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- {% set totalCredits = 0 %} -->
+                <!-- {% set count = 0 %} -->
+                <!-- {% for item in items %} -->
+                <!-- {% set totalCredits = totalCredits + item.credits %} -->
+                <!-- {% set count = count + 1 %} -->
+                <!-- {% endfor %} -->
+
+                <!-- {% set CumulativeGPA = 0 %} -->
+                <!-- {% for item in items %} -->
+                <!-- {% set CumulativeGPA = CumulativeGPA + ((item.credits / totalCredits) * item.gpa) %} -->
+                <!-- {% endfor %} -->
+                <tr>
+                  <td style="padding: 16px 0px; border-bottom: 1px solid #E2E3E5;">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td width="117" style="background-color: #D7E2FE4D;
+                        border-radius: 4px;
+                        padding: 24px 0;
+                        text-align: center;">
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">Cumulative GPA</div>
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">{{ GPA }}</div>
+                        </td>
+                        <td width="8"></td>
+                        <td width="117" style="background-color: #D7E2FE4D;
+                        border-radius: 4px;
+                        padding: 24px 0;
+                        text-align: center;">
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">Status</div>
+                          <div style="font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;">
+                            <span>
+                              {{
+                            </span>
+                            <!-- {% if CumulativeGPA > 0 %} -->
+                            <span style="
+                            font-weight: 600;
+                            font-size: 12px;
+                            line-height: 16px;
+                            color: #00A66A;
+                            ">Pass </span>
+                            <span>
+                              /
+                            </span>
+                            <!-- {% else %} -->
+                            <span style="
+                            font-weight: 600;
+                            font-size: 12px;
+                            line-height: 16px;
+                            color: #D44040;
+                            ">Failure</span>
+                            <span>
+                            }}
+                            </span>
+                            <!-- {% endif %} -->
+                          </div>
+                        </td>
+                        <td width="8"></td>
+                        <td width="117" style="background-color: #D7E2FE4D;
+                        border-radius: 4px;
+                        padding: 24px 0;
+                        text-align: center;">
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">Courses Count</div>
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">{{ Count }}</div>
+                        </td>
+                        <td width="8"></td>
+                        <td width="117" style="background-color: #D7E2FE4D;
+                        border-radius: 4px;
+                        padding: 24px 0;
+                        text-align: center;">
+                          <div style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #0C131F;
+                        ">Total Credits</div>
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #0C131F;
+                          ">{{ TotalCredits }}</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="
+                  padding-top: 16px;
+                  font-weight: 600;
+                  font-size: 14px;
+                  line-height: 20px;
+                  color: #0C131F;
+                  ">
+                    Course Information
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 8px;
+                  font-weight: 500;
+                  font-size: 8px;
+                  line-height: 10px;
+                  color: #94969D;
+                  padding-bottom: 6px;
+                  ">
+                    *This transcript includes all courses completed during the academic program and reflects the grades
+                    awarded upon
+                    completion of each course. It does not include any transfer credits or courses taken at other
+                    institutions.
+                  </td>
+                </tr>
+                <tr>
+                  <td height="300" style="vertical-align: top;">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td width="50" height="32" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        text-align: center;
+                        ">
+                          No.
+                        </td>
+                        <td width="200" height="32" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        ">
+                          Course Title
+                        </td>
+                        <td width="78" height="32" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        text-align: center;
+                        ">
+                          Credits
+                        </td>
+                        <td width="78" height="32" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        text-align: center;
+                        ">
+                          Grade
+                        </td>
+                        <td width="80" height="32" style="
+                        font-weight: 600;
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        text-align: center;
+                        ">
+                          Course GPA
+                        </td>
+                      </tr>
+                      <!-- {% for item in items %} -->
+                      <tr>
+                        <td height="32" style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        border-bottom: 1px solid #E7E7E7;
+                        text-align: center;
+                        ">
+                          {{ No }}
+                        </td>
+                        <td height="32" style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3FB2;
+                        border-bottom: 1px solid #E7E7E7;
+                        ">
+                          {{ CourseTitle }}
+                        </td>
+                        <td height="32" style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        border-bottom: 1px solid #E7E7E7;
+                        text-align: center;
+                        ">
+                          {{ Credits }}
+                        </td>
+                        <td height="32" style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        border-bottom: 1px solid #E7E7E7;
+                        text-align: center;
+                        ">
+                          {{ Grade }}
+                        </td>
+                        <td height="32" style="
+                        font-size: 12px;
+                        line-height: 16px;
+                        color: #121E3F;
+                        border-bottom: 1px solid #E7E7E7;
+                        text-align: center;
+                        ">
+                          {{ CourseGPA }}
+                        </td>
+                      </tr>
+                      <!-- {% endfor %} -->
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td height="120"></td>
+                </tr>
+                <tr>
+                  <td>
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td style="vertical-align: top;">
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #121E3F;
+                          ">Issued on</div>
+                          <div style="
+                          margin-top: 4px;
+                          font-size: 10px;
+                          line-height: 16px;
+                          color: #121E3F;
+                          ">December 10, 2025</div>
+                        </td>
+                        <td style="vertical-align: top;">
+                          <div style="
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: 16px;
+                          color: #121E3F;
+                          text-align: right;
+                          ">Registrar's Signature</div>
+                          <div style="
+                          margin-top: 4px;
+                          font-size: 10px;
+                          line-height: 16px;
+                          color: #121E3F;
+                          text-align: right;
+                          ">Eleanor Vance</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td height="40" style="border-bottom: 1px solid #E2E3E5;"></td>
+                </tr>
+                <tr>
+                  <td style="padding-top: 12px;
+                  font-weight: 500;
+                  font-size: 8px;
+                  line-height: 10px;
+                  color: #94969D;
+                  padding-bottom: 6px;
+                  ">
+                    To be awarded a degree, students must successfully complete all required courses with a final
+                    cumulative GPA of 2.0 or
+                    above, and fulfill all financial obligations to the university, as well as complete any required
+                    exit interviews or
+                    surveys.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
