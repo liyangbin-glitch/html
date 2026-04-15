@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 登录 - 获取 Code</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 40px;
+      width: 420px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .github-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #f0f6fc;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #8b949e;
+      margin-bottom: 32px;
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #238636;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+      width: 100%;
+    }
+
+    .btn-github:hover {
+      background-color: #2ea043;
+    }
+
+    .btn-github svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
+    }
+
+    /* code 展示区域 */
+    .code-result {
+      display: none;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .code-result.active {
+      display: block;
+    }
+
+    .code-result .label {
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-box {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 14px;
+      color: #58a6ff;
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-box .code-text {
+      flex: 1;
+      user-select: all;
+    }
+
+    .btn-copy {
+      background-color: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background-color: #30363d;
+    }
+
+    .btn-copy.copied {
+      background-color: #238636;
+      border-color: #238636;
+      color: #fff;
+    }
+
+    .info-box {
+      margin-top: 16px;
+      background-color: rgba(56, 139, 253, 0.1);
+      border: 1px solid rgba(56, 139, 253, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+
+    .info-box code {
+      background-color: #0d1117;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #58a6ff;
+    }
+
+    .state-box {
+      margin-top: 12px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #30363d;
+      margin: 24px 0;
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: #484f58;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- GitHub 图标 -->
+    <svg class="github-icon" viewBox="0 0 16 16" fill="#f0f6fc">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+            0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
+            -.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2
+            -3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82
+            .64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92
+            .08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0
+            1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+
+    <!-- 登录按钮区域 -->
+    <div id="loginSection">
+      <h1>GitHub OAuth 登录</h1>
+      <p class="subtitle">点击下方按钮前往 GitHub 授权，获取 code</p>
+      <a id="loginBtn" class="btn-github" href="#">
+        <svg viewBox="0 0 16 16">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15
+                    -.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87
+                    .51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                    0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82
+                    2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+                    3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
+                    8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+        前往 GitHub 授权
+      </a>
+    </div>
+
+    <!-- 获取到 code 后的展示 -->
+    <div id="resultSection" class="code-result">
+      <h1>✅ 授权成功</h1>
+      <p class="subtitle">已获取到 GitHub 授权码</p>
+
+      <hr class="divider">
+
+      <div class="label">Authorization Code</div>
+      <div class="code-box">
+        <span class="code-text" id="codeText"></span>
+        <button class="btn-copy" id="copyBtn" onclick="copyCode()">复制</button>
+      </div>
+
+      <div class="state-box">
+        <div class="label">State</div>
+        <div class="code-box">
+          <span class="code-text" id="stateText"></span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p>
+          📌 拿到此 <code>code</code> 后，在后端发起 POST 请求：<br><br>
+          <code>POST https://github.com/login/oauth/access_token</code><br><br>
+          携带参数：<code>client_id</code>、<code>client_secret</code>、<code>code</code>
+          即可换取 <code>access_token</code>。
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <a class="btn-github" href="#" onclick="resetLogin()" style="background-color:#21262d; border:1px solid #30363d;">
+        重新获取 Code
+      </a>
+    </div>
+
+    <p class="footer-text">Client ID: Ov23li1linc8KsRoHFsX</p>
+  </div>
+
+  <script>
+    const CLIENT_ID = 'Ov23li1linc8KsRoHFsX';
+    const REDIRECT_URI = 'http://test-pdf-pro.kdan.cn:3026';
+    const SCOPE = 'read:user';
+
+    // 生成随机 state 防止 CSRF
+    function generateState() {
+      const array = new Uint8Array(16);
+      crypto.getRandomValues(array);
+      return Array.from(array, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // 跳转 GitHub 授权
+    function redirectToGitHub() {
+      const state = generateState();
+      sessionStorage.setItem('oauth_state', state);
+
+      const params = new URLSearchParams({
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        scope: SCOPE,
+        state: state,
+      });
+
+      window.location.href = `https://github.com/login/oauth/authorize?${params.toString()}`;
+    }
+
+    // 复制 code
+    function copyCode() {
+      const code = document.getElementById('codeText').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '复制';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // 重新获取
+    function resetLogin() {
+      sessionStorage.removeItem('oauth_state');
+      window.history.replaceState({}, document.title, window.location.pathname);
+      document.getElementById('resultSection').classList.remove('active');
+      document.getElementById('loginSection').style.display = 'block';
+    }
+
+    // 页面初始化
+    function init() {
+      document.getElementById('loginBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        redirectToGitHub();
+      });
+
+      // 检查回调参数
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+
+      if (code) {
+        // 验证 state
+        const savedState = sessionStorage.getItem('oauth_state');
+        if (state !== savedState) {
+          alert('⚠️ State 验证失败，可能存在 CSRF 攻击风险，请重新登录。');
+          resetLogin();
+          return;
+        }
+
+        // 清除 URL 参数（保持页面干净）
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        // 展示 code
+        document.getElementById('codeText').textContent = code;
+        document.getElementById('stateText').textContent = state || '-';
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('resultSection').classList.add('active');
+      }
+    }
+
+    init();
+  </script>
+</body>
+
+</html>
